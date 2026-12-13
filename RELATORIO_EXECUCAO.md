@@ -2,7 +2,7 @@
 
 Projeto P0: Primeiro fluxo com LLM. Repositório: https://github.com/Renatowilliam21/Trends-IA-RW
 
-Vídeo de demonstração: _inserir o link do YouTube (não listado)_
+Vídeo de demonstração: https://www.youtube.com/watch?v=v_Y4y6gflCs
 
 Autor: Renato William Rodrigues de Souza
 

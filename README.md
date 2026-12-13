@@ -7,7 +7,7 @@ resposta não estiver no trecho, ela diz que não encontrou, em vez de inventar.
 **Problema em uma frase:** estudantes e servidores têm dificuldade para localizar regras
 em documentos institucionais longos.
 
-**Vídeo de demonstração:** _inserir o link do YouTube (não listado)_
+**Vídeo de demonstração:** https://www.youtube.com/watch?v=v_Y4y6gflCs
 
 **Relatório de execução:** [RELATORIO_EXECUCAO.md](RELATORIO_EXECUCAO.md)
 
