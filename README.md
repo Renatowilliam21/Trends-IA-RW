@@ -7,6 +7,24 @@ resposta não estiver no trecho, ela diz que não encontrou, em vez de inventar.
 **Problema em uma frase:** estudantes e servidores têm dificuldade para localizar regras
 em documentos institucionais longos.
 
+**Vídeo de demonstração:** _inserir o link do YouTube (não listado)_
+
+**Relatório de execução:** [RELATORIO_EXECUCAO.md](RELATORIO_EXECUCAO.md)
+
+## Problema e público
+
+O público são estudantes e servidores do IFCE com dúvidas pontuais sobre o ROD (média para
+aprovação, segunda chamada, trancamento). O resultado esperado é uma resposta curta, baseada
+só no trecho informado, com o artigo citado para conferência.
+
+## Por que usar um LLM
+
+A dúvida costuma vir em linguagem livre (por exemplo, "tirei MP 5,6, o que acontece?") e a
+resposta exige combinar parágrafos e incisos. Uma busca por palavra-chave devolveria o texto
+inteiro e deixaria a interpretação para o usuário. O LLM interpreta a pergunta e resume a
+regra. Para controlar o risco de erro, a instrução obriga a responder só com o trecho, citar
+o artigo e dizer que não encontrou quando a informação não existe.
+
 ## Requisitos
 
 - Python 3.11 ou superior (usa o módulo `tomllib`). Versões testadas em `docs/ambiente.md`.
@@ -87,6 +105,32 @@ Exemplo de saída esperada (o texto exato pode variar entre execuções):
 Média parcial (MP) igual ou superior a 7,0, com frequência de pelo menos 75% (Art. 99).
 ```
 
+### Exemplos de entrada e saída
+
+Entrada válida (resposta com artigo citado):
+
+```text
+$ python src/rod_assistente.py dados/rod_avaliacao.txt "Como se calcula a média parcial?"
+MP = (2 x N1 + 3 x N2) / 5 (Arts. 97, § 1º, e 98).
+```
+
+Pergunta fora do trecho (a aplicação não inventa):
+
+```text
+$ python src/rod_assistente.py dados/rod_avaliacao.txt "Qual o valor da bolsa de monitoria?"
+Não encontrei essa informação no trecho fornecido.
+```
+
+Pergunta vazia (envio impedido, sem chamar o modelo):
+
+```text
+$ python src/rod_assistente.py dados/rod_avaliacao.txt "   "
+Erro: A pergunta não pode estar vazia.
+```
+
+O texto exato das respostas do modelo pode variar entre execuções. Os casos reais conferidos
+estão em `docs/testes.md`.
+
 Trechos disponíveis em `dados/`:
 
 | Arquivo | Conteúdo | Artigos |
@@ -163,6 +207,7 @@ manuais com a API real estão registrados em `docs/testes.md`.
 
 ## Documentação
 
+- `RELATORIO_EXECUCAO.md`: relatório da entrega (níveis, decisões, evidências, falhas, uso de IA e reflexão)
 - `docs/testes.md`: testes simulados e reais, casos de sucesso e de falha
 - `docs/ambiente.md`: versões do Python e das bibliotecas
 - `docs/validacao-ambiente.md`: validação em ambiente limpo, problemas encontrados e correções
